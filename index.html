@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- connect-src 'none': la página no puede enviar datos por fetch/XHR -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>·</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div id="intro" class="intro" role="button" tabindex="0" aria-label="Saltar intro">
+    <canvas id="intro-ruido" class="intro-ruido" width="48" height="96" aria-hidden="true"></canvas>
+    <div class="intro-sello">
+      <span class="intro-por">Developed by</span>
+      <span class="intro-marca" aria-label="m2aq"><b>m</b><b class="intro-verde">2</b><b>a</b><b>q</b><i class="sello-led"></i></span>
+    </div>
+  </div>
+
+  <main class="contenedor">
+    <div class="pestanas" role="tablist">
+      <button type="button" role="tab" id="tab-ocultar" aria-controls="panel-ocultar" aria-selected="true">Ocultar</button>
+      <button type="button" role="tab" id="tab-revelar" aria-controls="panel-revelar" aria-selected="false">Revelar</button>
+    </div>
+
+    <section id="panel-ocultar" class="panel" role="tabpanel" aria-labelledby="tab-ocultar">
+      <form id="form-ocultar" autocomplete="off">
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" rows="5" maxlength="20000" required placeholder="Mensaje"></textarea>
+
+        <label for="clave-ocultar">Contraseña</label>
+        <input id="clave-ocultar" type="password" minlength="8" required autocomplete="off" autocapitalize="off" spellcheck="false">
+
+        <label for="clave-repetir">Repite la contraseña</label>
+        <input id="clave-repetir" type="password" minlength="8" required autocomplete="off" autocapitalize="off" spellcheck="false">
+
+        <label class="casilla"><input type="checkbox" data-ver="clave-ocultar clave-repetir"> Mostrar contraseña</label>
+
+        <button class="principal" type="submit">Generar imagen</button>
+      </form>
+
+      <p class="estado" id="estado-ocultar" role="status"></p>
+
+      <div class="resultado" id="resultado-ocultar" hidden>
+        <img id="vista-generada" alt="Imagen generada">
+        <div class="acciones">
+          <a class="principal" id="descargar" download="imagen.png">Descargar PNG</a>
+          <button type="button" class="secundario" id="compartir" hidden>Compartir como archivo</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-revelar" class="panel" role="tabpanel" aria-labelledby="tab-revelar" hidden>
+      <form id="form-revelar" autocomplete="off">
+        <label for="archivo">Imagen PNG</label>
+        <input id="archivo" type="file" accept="image/png" required>
+
+        <label for="clave-revelar">Contraseña</label>
+        <input id="clave-revelar" type="password" required autocomplete="off" autocapitalize="off" spellcheck="false">
+
+        <label class="casilla"><input type="checkbox" data-ver="clave-revelar"> Mostrar contraseña</label>
+
+        <button class="principal" type="submit">Revelar mensaje</button>
+      </form>
+
+      <p class="estado" id="estado-revelar" role="status"></p>
+
+      <div class="resultado" id="resultado-revelar" hidden>
+        <div class="mensaje-revelado" id="mensaje-revelado"></div>
+        <div class="acciones">
+          <button type="button" class="secundario" id="limpiar">Borrar de la pantalla</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sello">
+    <p class="sello-marca">Developed by <span class="sello-nombre">m<span>2</span>aq</span><i class="sello-led" aria-hidden="true"></i></p>
+    <p class="sello-anio">© <span id="anio"></span></p>
+  </footer>
+
+  <script src="js/nucleo.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
